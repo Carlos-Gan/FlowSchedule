@@ -94,7 +94,7 @@
     <string name="filtro_incompletas">Incompletas</string>
     <string name="filtro_completadas">Completadas</string>
     <string name="filtro_tareas">Tareas</string>
-    <string name="filtro_examenes">Exámenes</string>
+    <string name="filtro_examenes">Examen</string>
     <string name="filtro_expos">Expos</string>
     <string name="filtro_eventos">Eventos</string>
     <string name="progreso_del_semestre">Progreso del Semestre</string>

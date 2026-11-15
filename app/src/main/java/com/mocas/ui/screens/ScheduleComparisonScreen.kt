@@ -231,9 +231,13 @@ fun ScheduleComparisonScreen(
             }
             OutlinedButton(
                 onClick = {
-                    GmsBarcodeScanning.getClient(context).startScan()
-                        .addOnSuccessListener { barcode: Barcode -> acceptScanned(barcode.rawValue) }
-                        .addOnFailureListener { feedback = scanFailedText.value }
+                    try {
+                        GmsBarcodeScanning.getClient(context).startScan()
+                            .addOnSuccessListener { barcode: Barcode -> acceptScanned(barcode.rawValue) }
+                            .addOnFailureListener { feedback = scanFailedText.value }
+                    } catch (_: Exception) {
+                        feedback = scanFailedText.value
+                    }
                 },
                 modifier = Modifier.fillMaxWidth().height(54.dp),
                 shape = RoundedCornerShape(14.dp)

@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.EventNote
+import androidx.compose.material.icons.filled.BeachAccess
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
@@ -441,7 +442,7 @@ fun CalendarScreen(
             } else {
                 stringResource(R.string.mensaje_sin_programacion_dia)
             },
-            icon = Icons.AutoMirrored.Filled.EventNote,
+            icon = if (selectedDateIsVacation) Icons.Default.BeachAccess else Icons.AutoMirrored.Filled.EventNote,
             actionButtonText = stringResource(R.string.nueva_actividad_boton),
             onActionClick = { viewModel.openAddEvent(defaultDate = selectedDateStr) },
             secondaryActionButtonText = if (selectedDateIsVacation) null else stringResource(R.string.agregar_clase_boton),
