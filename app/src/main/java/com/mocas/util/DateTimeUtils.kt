@@ -58,6 +58,16 @@ object DateTimeUtils {
             .replaceFirstChar { it.titlecase(currentLocale) }
     }
 
+    fun formatCompactDate(value: String): String {
+        val date = parseDate(value) ?: return value
+        val pattern = when (currentLocale.language.lowercase(Locale.ROOT)) {
+            "es", "pt" -> "d 'de' MMM yy"
+            "it" -> "d MMM yy"
+            else -> "MMM d, yy"
+        }
+        return date.format(DateTimeFormatter.ofPattern(pattern, currentLocale)).replace(".", "")
+    }
+
     fun formatCalendarHeadingDate(value: String): String {
         val date = parseDate(value) ?: return value
         val includeYear = date.year != LocalDate.now().year

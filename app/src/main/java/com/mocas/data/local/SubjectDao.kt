@@ -141,6 +141,12 @@ interface SubjectDao {
         subject: SubjectEntity
     ): Int
 
+    @Query("UPDATE subjects SET professorEmail = :email, professorPhone = :phone, updatedAtMillis = :updatedAtMillis WHERE trim(professor) = trim(:professor) COLLATE NOCASE")
+    suspend fun updateProfessorContact(professor: String, email: String, phone: String, updatedAtMillis: Long): Int
+
+    @Query("SELECT * FROM subjects WHERE trim(professor) = trim(:professor) COLLATE NOCASE ORDER BY updatedAtMillis DESC LIMIT 1")
+    suspend fun findProfessorContact(professor: String): SubjectEntity?
+
     @Query("SELECT * FROM subjects WHERE isDeleted = 1 ORDER BY deletedAtMillis DESC")
     fun getDeletedSubjects(): Flow<List<SubjectEntity>>
 

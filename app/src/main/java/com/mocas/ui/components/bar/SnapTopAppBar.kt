@@ -94,6 +94,7 @@ fun SnapTopAppBar(
     subjects: List<SubjectWithSlots> = emptyList(),
     events: List<SchoolEventWithSubject> = emptyList(),
     onSubjectClick: ((Long) -> Unit)? = null,
+    onProfessorClick: ((String) -> Unit)? = null,
     onEventClick: ((SchoolEventWithSubject) -> Unit)? = null,
     onSearchClick: (() -> Unit)? = null,
     onAddClick: (() -> Unit)? = null
@@ -136,6 +137,16 @@ fun SnapTopAppBar(
                     item.subject?.name.orEmpty()
                 ).any { it.contains(normalizedQuery, ignoreCase = true) }
             }
+        }
+    }
+
+    val filteredProfessors by remember(subjects, normalizedQuery) {
+        derivedStateOf {
+            if (normalizedQuery.isEmpty()) emptyList()
+            else subjects.map { it.subject.professor.trim() }
+                .filter { it.isNotBlank() && it.contains(normalizedQuery, ignoreCase = true) }
+                .distinctBy { it.lowercase() }
+                .sortedBy { it.lowercase() }
         }
     }
 
@@ -349,6 +360,34 @@ fun SnapTopAppBar(
                                         }
                                     }
 
+                                    if (filteredProfessors.isNotEmpty()) {
+                                        item {
+                                            Text(
+                                                text = stringResource(R.string.profesores_con_conteo, filteredProfessors.size),
+                                                style = MaterialTheme.typography.labelLarge,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.primary,
+                                                modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp)
+                                            )
+                                        }
+                                        items(filteredProfessors, key = { "professor-${it.lowercase()}" }) { professor ->
+                                            val classCount = subjects.count { it.subject.professor.equals(professor, ignoreCase = true) }
+                                            SearchResultRow(
+                                                title = professor,
+                                                subtitle = stringResource(R.string.clases_maestro_con_conteo, classCount),
+                                                isImportant = false,
+                                                isSubject = false,
+                                                isTeacher = true,
+                                                onClick = {
+                                                    onProfessorClick?.invoke(professor)
+                                                    onSearchActiveChange?.invoke(false)
+                                                    onQueryChange?.invoke("")
+                                                    focusManager.clearFocus()
+                                                }
+                                            )
+                                        }
+                                    }
+
                                     if (filteredEvents.isNotEmpty()) {
                                         item {
                                             Text(
@@ -387,7 +426,7 @@ fun SnapTopAppBar(
                                         }
                                     }
 
-                                    if (filteredSubjects.isEmpty() && filteredEvents.isEmpty()) {
+                                    if (filteredSubjects.isEmpty() && filteredEvents.isEmpty() && filteredProfessors.isEmpty()) {
                                         item {
                                             Box(
                                                 modifier = Modifier

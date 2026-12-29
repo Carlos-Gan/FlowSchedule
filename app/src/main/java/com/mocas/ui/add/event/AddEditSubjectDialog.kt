@@ -74,6 +74,7 @@ fun AddEditSubjectScreen(
     var name by remember { mutableStateOf(initialSub?.name ?: "") }
     var code by remember { mutableStateOf(initialSub?.code ?: "") }
     var professor by remember { mutableStateOf(initialSub?.professor ?: "") }
+    var professorRating by remember { mutableStateOf(initialSub?.professorRating?.let { if (it % 1.0 == 0.0) it.toInt().toString() else it.toString() } ?: "") }
     var defaultRoom by remember { mutableStateOf(initialSub?.defaultRoom ?: "") }
     var colorHex by remember { mutableStateOf(initialSub?.colorHex ?: "#3B82F6") }
     val universityTag = stringResource(R.string.tag_universidad).uppercase(Locale.ROOT)
@@ -132,6 +133,7 @@ fun AddEditSubjectScreen(
                 },
                 actions = {
                     val isValid = name.isNotBlank() && slotsList.isNotEmpty() &&
+                            (professorRating.isBlank() || professorRating.replace(',', '.').toDoubleOrNull()?.let { it in 0.0..10.0 } == true) &&
                             DateTimeUtils.isValidDate(semesterStart) && DateTimeUtils.isValidDate(semesterEnd) &&
                             slotsList.all { it.selectedDays.isNotEmpty() } &&
                             slotsList.all { DateTimeUtils.endIsAfterStart(it.startTime, it.endTime) } &&
@@ -145,6 +147,9 @@ fun AddEditSubjectScreen(
                                     name = name.trim(),
                                     code = code.trim(),
                                     professor = professor.trim(),
+                                    professorEmail = if (professor.trim().equals(initialSub?.professor?.trim(), ignoreCase = true)) initialSub?.professorEmail.orEmpty() else "",
+                                    professorPhone = if (professor.trim().equals(initialSub?.professor?.trim(), ignoreCase = true)) initialSub?.professorPhone.orEmpty() else "",
+                                    professorRating = professorRating.replace(',', '.').toDoubleOrNull(),
                                     defaultRoom = defaultRoom.trim(),
                                     colorHex = colorHex,
                                     organizationTag = organizationTag,
@@ -197,6 +202,8 @@ fun AddEditSubjectScreen(
                 name = name, onNameChange = { name = it },
                 code = code, onCodeChange = { code = it },
                 professor = professor, onProfessorChange = { professor = it },
+                knownProfessors = existingSubjects.map { it.subject.professor.trim() }.filter { it.isNotBlank() },
+                professorRating = professorRating, onProfessorRatingChange = { professorRating = it },
                 defaultRoom = defaultRoom, onRoomChange = { defaultRoom = it },
                 semesterStart = semesterStart, onStartChange = { semesterStart = it },
                 semesterEnd = semesterEnd, onEndChange = { semesterEnd = it },

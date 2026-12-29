@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -41,6 +42,7 @@ fun SearchResultRow(
     subtitle: String,
     isImportant: Boolean,
     isSubject: Boolean,
+    isTeacher: Boolean = false,
     onClick: () -> Unit
 ) {
     var isVisible by remember { mutableStateOf(false) }
@@ -76,7 +78,11 @@ fun SearchResultRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = if (isSubject) Icons.Default.School else Icons.Default.Event,
+                imageVector = when {
+                    isTeacher -> Icons.Default.Person
+                    isSubject -> Icons.Default.School
+                    else -> Icons.Default.Event
+                },
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(20.dp)

@@ -414,6 +414,14 @@ class ScheduleViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    fun updateProfessorContact(professor: String, email: String, phone: String) {
+        viewModelScope.launch {
+            runOperation {
+                repository.updateProfessorContact(professor, email, phone)
+            }
+        }
+    }
+
     fun deleteSubject(subjectId: Long) {
         viewModelScope.launch {
             runOperation {

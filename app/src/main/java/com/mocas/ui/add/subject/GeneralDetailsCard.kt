@@ -1,6 +1,7 @@
 package com.mocas.ui.add.subject
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -43,6 +45,8 @@ fun GeneralDetailsCard(
     name: String, onNameChange: (String) -> Unit,
     code: String, onCodeChange: (String) -> Unit,
     professor: String, onProfessorChange: (String) -> Unit,
+    knownProfessors: List<String>,
+    professorRating: String, onProfessorRatingChange: (String) -> Unit,
     defaultRoom: String, onRoomChange: (String) -> Unit,
     semesterStart: String, onStartChange: (String) -> Unit,
     semesterEnd: String, onEndChange: (String) -> Unit,
@@ -166,12 +170,52 @@ fun GeneralDetailsCard(
             onValueChange = { onCodeChange(it.uppercase(Locale.ROOT)) }
         )
 
+        val professorMatches = knownProfessors
+            .filter { it.contains(professor.trim(), ignoreCase = true) }
+            .filterNot { it.equals(professor.trim(), ignoreCase = true) }
+            .distinctBy { it.lowercase(Locale.ROOT) }
+            .sortedWith(compareBy<String> { !it.startsWith(professor.trim(), ignoreCase = true) }.thenBy { it.lowercase(Locale.ROOT) })
+            .take(5)
+
         CustomInputField(
             label = stringResource(R.string.profesor_label),
             placeholder = stringResource(R.string.profesor_placeholder),
             value = professor,
             onValueChange = { onProfessorChange(capitalizeFirstLetter(it)) },
             leadingIcon = { Icon(Icons.Default.Person, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)) }
+        )
+        if (professor.trim().length >= 2 && professorMatches.isNotEmpty()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 6.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    .padding(vertical = 4.dp)
+            ) {
+                professorMatches.forEach { suggestion ->
+                    Text(
+                        text = suggestion,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onProfessorChange(suggestion) }
+                            .padding(horizontal = 14.dp, vertical = 10.dp),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+        }
+
+        CustomInputField(
+            label = stringResource(R.string.calificacion_maestro_label),
+            placeholder = stringResource(R.string.calificacion_maestro_placeholder),
+            value = professorRating,
+            onValueChange = { value ->
+                if (value.isEmpty() || value.matches(Regex("\\d{0,2}([.,]\\d{0,1})?"))) {
+                    onProfessorRatingChange(value)
+                }
+            }
         )
 
         CustomInputField(

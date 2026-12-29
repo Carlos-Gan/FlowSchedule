@@ -41,10 +41,17 @@ fun MainAppScreen(
     var showAcademicProgress by remember { mutableStateOf(false) }
     var showAcademicPeriods by remember { mutableStateOf(false) }
     var showSettingsSubScreen by remember { mutableStateOf(false) }
+    var selectedTeacherName by remember { mutableStateOf<String?>(null) }
+    var returnToTeacherName by remember { mutableStateOf<String?>(null) }
     BackHandler(showAcademicProgress) { showAcademicProgress = false }
     BackHandler(showAcademicPeriods) { showAcademicPeriods = false }
     val selectedDetailId by viewModel.selectedSubjectDetailId.collectAsStateWithLifecycle()
-    BackHandler(selectedDetailId != null && !showAcademicProgress) { viewModel.closeSubjectDetail() }
+    BackHandler(selectedTeacherName != null) { selectedTeacherName = null }
+    BackHandler(selectedDetailId != null && !showAcademicProgress) {
+        viewModel.closeSubjectDetail()
+        returnToTeacherName?.let { selectedTeacherName = it }
+        returnToTeacherName = null
+    }
     val focusManager = LocalFocusManager.current
     val currentTab by
     viewModel.currentTab.collectAsStateWithLifecycle()
@@ -118,7 +125,7 @@ fun MainAppScreen(
     )
 
     Row(modifier = Modifier.fillMaxSize()) {
-        if (!isCompact && selectedDetailId == null && !showAcademicProgress && !showAcademicPeriods && !isScheduleComparisonOpen) {
+        if (!isCompact && selectedDetailId == null && selectedTeacherName == null && !showAcademicProgress && !showAcademicPeriods && !isScheduleComparisonOpen) {
             SnapNavigationRail(
                 selectedTab = currentTab,
                 pendingEventCount = pendingEventCount,
@@ -140,7 +147,7 @@ fun MainAppScreen(
                 SnackbarHost(hostState = snackbarHostState)
             },
             topBar = {
-                if (!showAcademicProgress && !showAcademicPeriods && selectedDetailId == null && !showSettingsSubScreen && !isScheduleComparisonOpen) {
+                if (!showAcademicProgress && !showAcademicPeriods && selectedDetailId == null && selectedTeacherName == null && !showSettingsSubScreen && !isScheduleComparisonOpen) {
                 SnapTopAppBar(
                     title = resolvedTitle,
                     subtitle = resolvedSubtitle,
@@ -164,6 +171,7 @@ fun MainAppScreen(
                         viewModel.closeGlobalSearch()
                         viewModel.openSubjectDetail(subjectId)
                     },
+                    onProfessorClick = { professorName -> selectedTeacherName = professorName },
                     onEventClick = { eventItem ->
                         searchQuery = ""
                         viewModel.closeGlobalSearch()
@@ -182,7 +190,7 @@ fun MainAppScreen(
                 }
             },
             bottomBar = {
-                if (isCompact && !showAcademicProgress && !showAcademicPeriods && selectedDetailId == null && !showSettingsSubScreen && !isScheduleComparisonOpen) {
+                if (isCompact && !showAcademicProgress && !showAcademicPeriods && selectedDetailId == null && selectedTeacherName == null && !showSettingsSubScreen && !isScheduleComparisonOpen) {
                     SnapBottomNavBar(
                         selectedTab = currentTab,
                         pendingEventCount = pendingEventCount,
@@ -197,11 +205,28 @@ fun MainAppScreen(
                 }
             }
         ) { innerPadding ->
-            if (selectedDetailId != null && selectedSubject != null) {
+            if (selectedTeacherName != null) {
+                TeacherDetailScreen(
+                    professorName = selectedTeacherName.orEmpty(),
+                    subjects = subjectsWithSlots,
+                    onBack = { selectedTeacherName = null },
+                    onSaveContact = viewModel::updateProfessorContact,
+                    onSubjectClick = { subjectId ->
+                        returnToTeacherName = selectedTeacherName
+                        selectedTeacherName = null
+                        viewModel.openSubjectDetail(subjectId)
+                    },
+                    modifier = Modifier.fillMaxSize().padding(innerPadding)
+                )
+            } else if (selectedDetailId != null && selectedSubject != null) {
                 SubjectDetailScreen(
                     subjectWithSlots = selectedSubject,
                     linkedEvents = linkedSubjectEvents,
-                    onDismiss = viewModel::closeSubjectDetail,
+                    onDismiss = {
+                        viewModel.closeSubjectDetail()
+                        returnToTeacherName?.let { selectedTeacherName = it }
+                        returnToTeacherName = null
+                    },
                     onEditClick = {
                         viewModel.closeSubjectDetail()
                         viewModel.openAddSubject(selectedSubject)

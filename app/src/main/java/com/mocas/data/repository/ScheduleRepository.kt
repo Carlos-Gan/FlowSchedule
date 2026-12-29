@@ -246,7 +246,14 @@ class ScheduleRepository(private val context: Context, private val database: App
             semesterStart = subject.semesterStart,
             semesterEnd = subject.semesterEnd
         )
-        val subjectId = subjectDao.insertSubject(subject.copy(id = 0))
+        val sharedContact = subject.professor.takeIf { it.isNotBlank() }?.let { subjectDao.findProfessorContact(it) }
+        val subjectId = subjectDao.insertSubject(
+            subject.copy(
+                id = 0,
+                professorEmail = subject.professorEmail.ifBlank { sharedContact?.professorEmail.orEmpty() },
+                professorPhone = subject.professorPhone.ifBlank { sharedContact?.professorPhone.orEmpty() }
+            )
+        )
         if (preparedSlots.isNotEmpty()) {
             slotDao.insertSlots(preparedSlots.map { it.copy(subjectId = subjectId, id = 0) })
         }
@@ -284,6 +291,16 @@ class ScheduleRepository(private val context: Context, private val database: App
                 check(slotDao.updateSlot(slot) > 0) { "No se encontró el horario ${slot.id}." }
             }
         }
+    }
+
+    suspend fun updateProfessorContact(professor: String, email: String, phone: String): Int {
+        require(professor.isNotBlank())
+        return subjectDao.updateProfessorContact(
+            professor = professor.trim(),
+            email = email.trim(),
+            phone = phone.trim(),
+            updatedAtMillis = System.currentTimeMillis()
+        )
     }
 
     suspend fun deleteSubject(subjectId: Long): Boolean {

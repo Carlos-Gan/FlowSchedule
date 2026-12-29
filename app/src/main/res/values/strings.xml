@@ -229,6 +229,20 @@
     <string name="compartir_horario_subtitulo">Genera una imagen bonita, un PDF o un archivo de calendario para compartir sin exponer datos privados.</string>
     <string name="privacidad">Privacidad</string>
     <string name="profesor">Profesor</string>
+    <string name="profesores_con_conteo">Profesores (%1$d)</string>
+    <string name="clases_maestro_con_conteo">%1$d clases</string>
+    <string name="materias_del_profesor">Materias de este profesor</string>
+    <string name="contact_info">Información de contacto</string>
+    <string name="email_label">Correo</string>
+    <string name="phone_number_label">Teléfono</string>
+    <string name="contact_info_unregistered">Sin registrar</string>
+    <string name="editar_contact_info">Editar contacto del profesor</string>
+    <string name="clases_periodo_actual">Clases del periodo actual</string>
+    <string name="ultima_clase">Última clase</string>
+    <string name="copiado_portapapeles">Copiado al portapapeles</string>
+    <string name="calificacion_general_profesor">Calificación general</string>
+    <string name="calificacion_general_profesor_valor">%1$s/10 · %2$d materias calificadas</string>
+    <string name="calificacion_general_profesor_vacia">Aún no has calificado sus materias</string>
     <string name="salon">Salón</string>
     <string name="actividades_personales">Actividades personales</string>
     <string name="opcion_imagen_titulo">Imagen del horario semanal</string>
@@ -267,6 +281,10 @@
     <string name="codigo_placeholder">Ej. MAT-102</string>
     <string name="profesor_label">Profesor/a</string>
     <string name="profesor_placeholder">Nombre del docente</string>
+    <string name="calificacion_maestro_label">Tu calificación al maestro en esta clase (0–10)</string>
+    <string name="calificacion_maestro_placeholder">Ej. 9.5</string>
+    <string name="calificacion_maestro_formato">Tu calificación en esta clase: %1$s/10</string>
+    <string name="calificacion_maestro_sin_registro">Sin calificación</string>
     <string name="aula_principal_label">Aula Principal</string>
     <string name="aula_principal_placeholder">Ej. Edificio B - Aula 402</string>
     <string name="personalizacion_categorias_titulo">Personalización y Categorías</string>
@@ -666,19 +684,19 @@
 
     <!-- What's New Dialog -->
     <string name="whats_new_title">¡Novedades en FlowSchedule!</string>
-    <string name="whats_new_subtitle">Estas son las mejoras más destacadas desde la v2.5.2:</string>
-    <string name="whats_new_item_1_title">📆 Períodos académicos</string>
-    <string name="whats_new_item_1_desc">Organiza tus semestres con fechas de inicio y fin, tarjetas de progreso y cuenta regresiva de días restantes.</string>
-    <string name="whats_new_item_2_title">✨ Frases motivacionales</string>
-    <string name="whats_new_item_2_desc">Inspiración diaria en la tarjeta de progreso cuando es día libre, vacaciones o al terminar tus clases del día.</string>
-    <string name="whats_new_item_3_title">🔔 Notificaciones festivas y de fin de curso</string>
-    <string name="whats_new_item_3_desc">Saludos automáticos en días festivos especiales y alertas motivacionales en los últimos días del semestre.</string>
-    <string name="whats_new_item_4_title">🏷️ Tipo de evento e indicadores en tareas</string>
-    <string name="whats_new_item_4_desc">Identifica rápidamente tus actividades de hoy por tipo (Tarea, Examen, etc.), hora límite y prioridad.</string>
-    <string name="whats_new_item_5_title">👥 Comparación de horarios</string>
-    <string name="whats_new_item_5_desc">Compara la disponibilidad semanal con tus amigos mediante QR o enlace para encontrar horas libres juntos.</string>
-    <string name="whats_new_item_6_title">🔄 Sincronización automática de calendario</string>
-    <string name="whats_new_item_6_desc">Tus clases y tareas se mantienen sincronizadas en segundo plano con Google Calendar u Outlook.</string>
+    <string name="whats_new_subtitle">Nuevas herramientas para encontrar y organizar a tus profesores:</string>
+    <string name="whats_new_item_1_title">👩‍🏫 Busca profesores</string>
+    <string name="whats_new_item_1_desc">Encuentra profesores desde la búsqueda y abre una ficha con todas las materias que llevaste con ellos.</string>
+    <string name="whats_new_item_2_title">⭐ Calificación por materia</string>
+    <string name="whats_new_item_2_desc">Califica al profesor en cada materia y consulta el promedio general de tus calificaciones.</string>
+    <string name="whats_new_item_3_title">📇 Contacto editable y copiable</string>
+    <string name="whats_new_item_3_desc">Guarda correo y teléfono en su ficha; toca cualquiera de los datos para copiarlo.</string>
+    <string name="whats_new_item_4_title">📚 Periodo actual y última clase</string>
+    <string name="whats_new_item_4_desc">Ve arriba las materias del periodo vigente o, si no tiene, la clase más reciente. Las fechas son más fáciles de leer.</string>
+    <string name="whats_new_item_5_title">✍️ Sugerencias al registrar profesores</string>
+    <string name="whats_new_item_5_desc">Al crear o editar una materia, escribe unas letras para elegir un profesor que ya registraste.</string>
+    <string name="whats_new_item_6_title">↩️ Regresa a la ficha del profesor</string>
+    <string name="whats_new_item_6_desc">Al abrir una materia desde la ficha del profesor, volver te lleva de regreso a esa ficha.</string>
     <string name="whats_new_button">¡Entendido!</string>
 
     <!-- Add Event Dialog UI Strings -->

@@ -240,6 +240,20 @@
     <string name="compartir_horario_subtitulo">Generate a beautiful image, PDF, or calendar file to share without exposing private data.</string>
     <string name="privacidad">Privacy</string>
     <string name="profesor">Professor</string>
+    <string name="profesores_con_conteo">Teachers (%1$d)</string>
+    <string name="clases_maestro_con_conteo">%1$d classes</string>
+    <string name="materias_del_profesor">Classes with this teacher</string>
+    <string name="contact_info">Contact info</string>
+    <string name="email_label">Email</string>
+    <string name="phone_number_label">Phone number</string>
+    <string name="contact_info_unregistered">Not provided</string>
+    <string name="editar_contact_info">Edit teacher contact</string>
+    <string name="clases_periodo_actual">Classes this term</string>
+    <string name="ultima_clase">Most recent class</string>
+    <string name="copiado_portapapeles">Copied to clipboard</string>
+    <string name="calificacion_general_profesor">Overall rating</string>
+    <string name="calificacion_general_profesor_valor">%1$s/10 · %2$d rated classes</string>
+    <string name="calificacion_general_profesor_vacia">You have not rated any of their classes yet</string>
     <string name="salon">Room</string>
     <string name="actividades_personales">Personal activities</string>
     <string name="opcion_imagen_titulo">Weekly schedule image</string>
@@ -278,6 +292,10 @@
     <string name="codigo_placeholder">e.g. MAT-102</string>
     <string name="profesor_label">Professor</string>
     <string name="profesor_placeholder">Teacher\'s name</string>
+    <string name="calificacion_maestro_label">Your teacher rating for this class (0–10)</string>
+    <string name="calificacion_maestro_placeholder">e.g. 9.5</string>
+    <string name="calificacion_maestro_formato">Your rating for this class: %1$s/10</string>
+    <string name="calificacion_maestro_sin_registro">Not rated</string>
     <string name="aula_principal_label">Primary Room</string>
     <string name="aula_principal_placeholder">e.g. Building B - Room 402</string>
     <string name="personalizacion_categorias_titulo">Personalization &amp; Categories</string>
@@ -668,19 +686,19 @@
 
     <!-- What's New Dialog -->
     <string name="whats_new_title">What\'s new in FlowSchedule!</string>
-    <string name="whats_new_subtitle">Here are the main improvements since v2.5.2:</string>
-    <string name="whats_new_item_1_title">📆 Academic periods</string>
-    <string name="whats_new_item_1_desc">Organize your terms with start/end dates, progress cards, and remaining days countdowns.</string>
-    <string name="whats_new_item_2_title">✨ Motivational phrases</string>
-    <string name="whats_new_item_2_desc">Daily inspiration on your progress card on free days, vacations, or when you finish all classes.</string>
-    <string name="whats_new_item_3_title">🔔 Holiday &amp; term-end notifications</string>
-    <string name="whats_new_item_3_desc">Automatic greetings on special holidays and countdown alerts in the final days of the semester.</string>
-    <string name="whats_new_item_4_title">🏷️ Event type &amp; time badges on tasks</string>
-    <string name="whats_new_item_4_desc">Quickly identify today\'s tasks by type (Task, Exam, etc.), due time, and priority.</string>
-    <string name="whats_new_item_5_title">👥 Schedule comparison</string>
-    <string name="whats_new_item_5_desc">Compare weekly availability with friends via QR or link to find free time together.</string>
-    <string name="whats_new_item_6_title">🔄 Automatic calendar sync</string>
-    <string name="whats_new_item_6_desc">Keep your classes and tasks automatically in sync in the background with Google Calendar or Outlook.</string>
+    <string name="whats_new_subtitle">New tools to find and organize your teachers:</string>
+    <string name="whats_new_item_1_title">👩‍🏫 Search for teachers</string>
+    <string name="whats_new_item_1_desc">Find teachers in search and open a profile with every class you took with them.</string>
+    <string name="whats_new_item_2_title">⭐ Rate each class</string>
+    <string name="whats_new_item_2_desc">Rate the teacher for each class and see the overall average of your ratings.</string>
+    <string name="whats_new_item_3_title">📇 Editable, copyable contact info</string>
+    <string name="whats_new_item_3_desc">Save an email and phone number in the profile; tap either detail to copy it.</string>
+    <string name="whats_new_item_4_title">📚 Current term and latest class</string>
+    <string name="whats_new_item_4_desc">See current-term classes at the top, or the latest class when there are none. Dates are easier to read.</string>
+    <string name="whats_new_item_5_title">✍️ Teacher suggestions</string>
+    <string name="whats_new_item_5_desc">When creating or editing a class, type a few letters to choose a teacher you have already added.</string>
+    <string name="whats_new_item_6_title">↩️ Return to the teacher profile</string>
+    <string name="whats_new_item_6_desc">Open a class from a teacher profile and go back to return to that profile.</string>
     <string name="whats_new_button">Got it!</string>
 
     <!-- Add Event Dialog UI Strings -->

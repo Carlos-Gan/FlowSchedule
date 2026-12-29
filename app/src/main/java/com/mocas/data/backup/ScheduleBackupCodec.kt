@@ -108,6 +108,8 @@ private fun AcademicPeriodEntity.toJson() = JSONObject().apply {
 
 private fun SubjectEntity.toJson() = JSONObject().apply {
     put("id", id); put("name", name); put("code", code); put("professor", professor)
+    put("professorEmail", professorEmail); put("professorPhone", professorPhone)
+    professorRating?.let { put("professorRating", it) }
     put("defaultRoom", defaultRoom); put("colorHex", colorHex); put("organizationTag", organizationTag)
     put("isImportant", isImportant); put("semesterStart", semesterStart); put("semesterEnd", semesterEnd)
     put("reminderMinutesBefore", reminderMinutesBefore); put("syncCalendar", syncCalendar)
@@ -177,7 +179,9 @@ private fun JSONObject.toPeriod() = AcademicPeriodEntity(
 
 private fun JSONObject.toSubject() = SubjectEntity(
     id = requiredLong("id"), name = requiredString("name"), code = optString("code"),
-    professor = optString("professor"), defaultRoom = optString("defaultRoom"),
+    professor = optString("professor"), professorEmail = optString("professorEmail"), professorPhone = optString("professorPhone"),
+    professorRating = if (has("professorRating") && !isNull("professorRating")) optDouble("professorRating") else null,
+    defaultRoom = optString("defaultRoom"),
     colorHex = optString("colorHex", "#3B82F6"), organizationTag = optString("organizationTag", "UNIVERSIDAD"),
     isImportant = optBoolean("isImportant"), semesterStart = requiredString("semesterStart"),
     semesterEnd = requiredString("semesterEnd"), reminderMinutesBefore = optInt("reminderMinutesBefore", 15),

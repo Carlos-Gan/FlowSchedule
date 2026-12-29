@@ -18,6 +18,10 @@ data class SubjectEntity(
     val name: String,
     val code: String = "",
     val professor: String = "",
+    val professorEmail: String = "",
+    val professorPhone: String = "",
+    /** Personal rating for this teacher in this specific subject, on a 0–10 scale. */
+    val professorRating: Double? = null,
     val defaultRoom: String = "",
     val colorHex: String = "#3B82F6",
     val organizationTag: String = OrganizationTag.UNIVERSIDAD.name,

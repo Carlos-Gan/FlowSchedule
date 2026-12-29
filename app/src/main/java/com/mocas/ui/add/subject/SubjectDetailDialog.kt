@@ -196,6 +196,17 @@ fun SubjectDetailScreen(
                                         fontSize = 14.sp
                                     )
                                 }
+                                subject.professorRating?.let { rating ->
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = stringResource(
+                                            R.string.calificacion_maestro_formato,
+                                            if (rating % 1.0 == 0.0) rating.toInt().toString() else rating.toString()
+                                        ),
+                                        color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f),
+                                        fontSize = 13.sp
+                                    )
+                                }
                             }
                         }
                         if (subject.code.isNotBlank()) {
