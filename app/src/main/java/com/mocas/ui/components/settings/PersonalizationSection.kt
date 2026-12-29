@@ -13,11 +13,13 @@ import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.ViewWeek
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.Switch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.mocas.R
 import com.mocas.ui.model.AppSettings
 import com.mocas.ui.model.BadgeStyle
+import com.mocas.ui.model.BottomNavigationStyle
 import com.mocas.ui.theme.ThemeConfig
 
 @Composable
@@ -41,6 +44,7 @@ fun PersonalizationSection(
 ) {
     var showThemeModeDialog by remember { mutableStateOf(false) }
     var showBadgeStyleDialog by remember { mutableStateOf(false) }
+    var showNavigationStyleDialog by remember { mutableStateOf(false) }
 
     SettingsSectionHeader(title = stringResource(R.string.personalizacion))
 
@@ -79,6 +83,37 @@ fun PersonalizationSection(
             },
             onClick = { showBadgeStyleDialog = true }
         )
+
+        SettingsDivider()
+
+        SettingRow(
+            icon = Icons.Outlined.ViewWeek,
+            title = stringResource(R.string.estilo_barra_navegacion),
+            subtitle = when (settings.bottomNavigationStyle) {
+                BottomNavigationStyle.STANDARD -> stringResource(R.string.barra_navegacion_normal)
+                BottomNavigationStyle.TOOLBAR -> stringResource(R.string.barra_navegacion_toolbar)
+            },
+            onClick = { showNavigationStyleDialog = true }
+        )
+
+        SettingsDivider()
+
+        SettingRow(
+            icon = Icons.Outlined.Palette,
+            title = stringResource(R.string.nombres_barra_navegacion),
+            subtitle = if (settings.showBottomNavigationLabels) {
+                stringResource(R.string.nombres_barra_visibles)
+            } else {
+                stringResource(R.string.nombres_barra_ocultos)
+            },
+            onClick = { onSettingsChange(settings.copy(showBottomNavigationLabels = !settings.showBottomNavigationLabels)) },
+            action = {
+                Switch(
+                    checked = settings.showBottomNavigationLabels,
+                    onCheckedChange = { onSettingsChange(settings.copy(showBottomNavigationLabels = it)) }
+                )
+            }
+        )
     }
 
     if (showThemeModeDialog) {
@@ -102,6 +137,53 @@ fun PersonalizationSection(
             onDismiss = { showBadgeStyleDialog = false }
         )
     }
+
+    if (showNavigationStyleDialog) {
+        NavigationStyleDialog(
+            current = settings.bottomNavigationStyle,
+            onSelect = {
+                onSettingsChange(settings.copy(bottomNavigationStyle = it))
+                showNavigationStyleDialog = false
+            },
+            onDismiss = { showNavigationStyleDialog = false }
+        )
+    }
+}
+
+@Composable
+private fun NavigationStyleDialog(
+    current: BottomNavigationStyle,
+    onSelect: (BottomNavigationStyle) -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.estilo_barra_navegacion), fontWeight = FontWeight.Bold) },
+        text = {
+            Column {
+                BottomNavigationStyle.entries.forEach { style ->
+                    val title = when (style) {
+                        BottomNavigationStyle.STANDARD -> stringResource(R.string.barra_navegacion_normal)
+                        BottomNavigationStyle.TOOLBAR -> stringResource(R.string.barra_navegacion_toolbar)
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onSelect(style) }
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(selected = current == style, onClick = null)
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(title)
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cerrar)) }
+        }
+    )
 }
 
 @Composable

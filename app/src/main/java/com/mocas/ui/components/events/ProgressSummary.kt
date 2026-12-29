@@ -10,10 +10,20 @@ import androidx.compose.ui.text.font.FontWeight
 import com.mocas.R
 
 @Composable
-fun ProgressSummary(modifier: Modifier, completedCount: Int, totalCount: Int) {
+fun ProgressSummary(
+    modifier: Modifier,
+    completedCount: Int,
+    totalCount: Int,
+    periodName: String? = null
+) {
+    val progressTitle = if (periodName != null) {
+        stringResource(R.string.progreso_periodo_nombre, periodName)
+    } else {
+        stringResource(R.string.lista_sin_periodo_activo)
+    }
     Column(modifier = modifier) {
         Text(
-            text = stringResource(R.string.progreso_del_semestre),
+            text = progressTitle,
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
             color = MaterialTheme.colorScheme.onSurface
         )

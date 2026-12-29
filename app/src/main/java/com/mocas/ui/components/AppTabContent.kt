@@ -45,7 +45,10 @@ fun AppTabContent(
                 }
 
                 BottomNavTab.HORARIO -> {
-                    TimetableScreen(viewModel = viewModel)
+                    TimetableScreen(
+                        viewModel = viewModel,
+                        onOpenAcademicPeriods = onOpenAcademicPeriods
+                    )
                 }
 
                 BottomNavTab.CALENDARIO -> {
@@ -53,7 +56,11 @@ fun AppTabContent(
                 }
 
                 BottomNavTab.EVENTOS -> {
-                    EventsScreen(viewModel = viewModel, onOpenAcademicProgress = onOpenAcademicProgress)
+                    EventsScreen(
+                        viewModel = viewModel,
+                        windowSizeClass = windowSizeClass,
+                        onOpenAcademicProgress = onOpenAcademicProgress
+                    )
                 }
 
                 BottomNavTab.CONFIGURACION -> {

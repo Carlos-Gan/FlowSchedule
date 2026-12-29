@@ -1,6 +1,7 @@
 package com.mocas.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +17,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.windowsizeclass.WindowSizeClass
@@ -190,11 +192,13 @@ fun MainAppScreen(
                 }
             },
             bottomBar = {
-                if (isCompact && !showAcademicProgress && !showAcademicPeriods && selectedDetailId == null && selectedTeacherName == null && !showSettingsSubScreen && !isScheduleComparisonOpen) {
+                if (isCompact && appSettings.bottomNavigationStyle == com.mocas.ui.model.BottomNavigationStyle.STANDARD && !showAcademicProgress && !showAcademicPeriods && selectedDetailId == null && selectedTeacherName == null && !showSettingsSubScreen && !isScheduleComparisonOpen) {
                     SnapBottomNavBar(
                         selectedTab = currentTab,
                         pendingEventCount = pendingEventCount,
                         badgeStyle = appSettings.badgeStyle,
+                        navigationStyle = com.mocas.ui.model.BottomNavigationStyle.STANDARD,
+                        showLabels = appSettings.showBottomNavigationLabels,
                         onTabSelected = { tab ->
                             searchQuery = ""
                             viewModel.closeGlobalSearch()
@@ -277,6 +281,37 @@ fun MainAppScreen(
                     onBack = { showAcademicPeriods = false },
                     modifier = Modifier.fillMaxSize().padding(innerPadding)
                 )
+            } else if (
+                isCompact &&
+                appSettings.bottomNavigationStyle == com.mocas.ui.model.BottomNavigationStyle.TOOLBAR &&
+                !showAcademicProgress && !showAcademicPeriods && selectedDetailId == null &&
+                selectedTeacherName == null && !showSettingsSubScreen && !isScheduleComparisonOpen
+            ) {
+                Box(modifier = Modifier.fillMaxSize()) {
+                    AppTabContent(
+                        currentTab = currentTab,
+                        viewModel = viewModel,
+                        windowSizeClass = windowSizeClass,
+                        modifier = Modifier.fillMaxSize().padding(innerPadding),
+                        onOpenAcademicProgress = { showAcademicProgress = true },
+                        onOpenAcademicPeriods = { showAcademicPeriods = true },
+                        onSettingsSubScreenChanged = { showSettingsSubScreen = it }
+                    )
+                    SnapBottomNavBar(
+                        selectedTab = currentTab,
+                        pendingEventCount = pendingEventCount,
+                        badgeStyle = appSettings.badgeStyle,
+                        navigationStyle = com.mocas.ui.model.BottomNavigationStyle.TOOLBAR,
+                        showLabels = appSettings.showBottomNavigationLabels,
+                        onTabSelected = { tab ->
+                            searchQuery = ""
+                            viewModel.closeGlobalSearch()
+                            viewModel.setTab(tab)
+                            focusManager.clearFocus()
+                        },
+                        modifier = Modifier.align(Alignment.BottomCenter)
+                    )
+                }
             } else AppTabContent(
                 currentTab = currentTab,
                 viewModel = viewModel,

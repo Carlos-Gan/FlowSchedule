@@ -43,6 +43,7 @@ import java.time.LocalDate
 @Composable
 fun TimetableScreen(
     viewModel: ScheduleViewModel,
+    onOpenAcademicPeriods: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -167,8 +168,10 @@ fun TimetableScreen(
             TimetableDisplayMode.MATERIAS -> {
                 SubjectListView(
                     subjectsWithSlots = subjectsWithSlots,
+                    academicPeriods = academicPeriods,
                     onSubjectClick = { subjectId -> viewModel.openSubjectDetail(subjectId) },
-                    onAddNewSubject = { viewModel.openAddSubject() }
+                    onAddNewSubject = { viewModel.openAddSubject() },
+                    onManagePeriods = onOpenAcademicPeriods
                 )
             }
         }

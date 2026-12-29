@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.mocas.ui.model.AppSettings
 import com.mocas.ui.model.BadgeStyle
+import com.mocas.ui.model.BottomNavigationStyle
 import androidx.core.content.edit
 
 class AppSettingsStore(context: Context) {
@@ -53,6 +54,12 @@ class AppSettingsStore(context: Context) {
         } catch (_: Exception) {
             BadgeStyle.NUMBER
         },
+        bottomNavigationStyle = try {
+            BottomNavigationStyle.valueOf(preferences.getString(KEY_BOTTOM_NAV_STYLE, BottomNavigationStyle.STANDARD.name) ?: BottomNavigationStyle.STANDARD.name)
+        } catch (_: Exception) {
+            BottomNavigationStyle.STANDARD
+        },
+        showBottomNavigationLabels = preferences.getBoolean(KEY_BOTTOM_NAV_LABELS, true),
         onboardingCompleted = preferences.getBoolean(KEY_ONBOARDING_COMPLETED, false)
     )
 
@@ -85,6 +92,8 @@ class AppSettingsStore(context: Context) {
                 .putString(KEY_LANGUAGE, settings.language)
                 .putString(KEY_COLOR_THEME, settings.colorTheme)
                 .putString(KEY_BADGE_STYLE, settings.badgeStyle.name)
+                .putString(KEY_BOTTOM_NAV_STYLE, settings.bottomNavigationStyle.name)
+                .putBoolean(KEY_BOTTOM_NAV_LABELS, settings.showBottomNavigationLabels)
                 .putBoolean(KEY_ONBOARDING_COMPLETED, settings.onboardingCompleted)
         }
     }
@@ -136,6 +145,8 @@ class AppSettingsStore(context: Context) {
         const val KEY_LANGUAGE = "language"
         const val KEY_COLOR_THEME = "color_theme"
         const val KEY_BADGE_STYLE = "badge_style"
+        const val KEY_BOTTOM_NAV_STYLE = "bottom_navigation_style"
+        const val KEY_BOTTOM_NAV_LABELS = "bottom_navigation_labels"
         const val KEY_ONBOARDING_COMPLETED = "onboarding_completed"
     }
 }

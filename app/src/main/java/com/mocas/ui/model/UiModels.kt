@@ -35,6 +35,8 @@ enum class BadgeStyle {
     NUMBER   // Punto rojo con el número de pendientes
 }
 
+enum class BottomNavigationStyle { STANDARD, TOOLBAR }
+
 enum class TimetableDisplayMode(val displayName: String) {
     SEMANAL("Vista Semanal"),
     DIARIA("Vista Diaria"),
@@ -112,5 +114,7 @@ data class AppSettings(
     val language: String = "Español",
     val colorTheme: String = "DEFAULT", // DEFAULT, TOTORO
     val badgeStyle: BadgeStyle = BadgeStyle.NUMBER,
+    val bottomNavigationStyle: BottomNavigationStyle = BottomNavigationStyle.STANDARD,
+    val showBottomNavigationLabels: Boolean = true,
     val onboardingCompleted: Boolean = false
 )

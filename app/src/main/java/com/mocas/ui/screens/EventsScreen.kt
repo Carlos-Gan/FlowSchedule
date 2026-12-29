@@ -39,6 +39,8 @@ import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.windowsizeclass.WindowSizeClass
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.material3.ToggleFloatingActionButtonDefaults.animateIcon
 import androidx.compose.material3.carousel.HorizontalMultiBrowseCarousel
@@ -70,6 +72,7 @@ import com.mocas.ui.components.EmptyStateCard
 import com.mocas.ui.components.events.CustomEventCard
 import com.mocas.ui.components.events.ProgressBadge
 import com.mocas.ui.components.events.ProgressSummary
+import com.mocas.ui.model.BottomNavigationStyle
 import com.mocas.ui.viewmodel.ScheduleViewModel
 import com.mocas.util.DateTimeUtils
 import kotlinx.coroutines.delay
@@ -80,8 +83,13 @@ import kotlin.time.Duration.Companion.milliseconds
 fun EventsScreen(
     modifier: Modifier = Modifier,
     viewModel: ScheduleViewModel,
+    windowSizeClass: WindowSizeClass,
     onOpenAcademicProgress: () -> Unit = {},
 ) {
+    val settings by viewModel.appSettings.collectAsStateWithLifecycle()
+    val academicPeriods by viewModel.academicPeriods.collectAsStateWithLifecycle()
+    val liftFilterAboveToolbar = windowSizeClass.widthSizeClass == WindowWidthSizeClass.Compact &&
+        settings.bottomNavigationStyle == BottomNavigationStyle.TOOLBAR
     val fontScale = LocalDensity.current.fontScale
     val largeFontScale = fontScale >= 1.3f
     val allEvents by viewModel.allEventsWithSubject.collectAsStateWithLifecycle()
@@ -126,8 +134,17 @@ fun EventsScreen(
             .take(3)
     }
 
-    val totalCount = allEvents.size
-    val completedCount = allEvents.count { it.event.isCompleted }
+    val today = DateTimeUtils.todayString()
+    val activeAcademicPeriod = academicPeriods.firstOrNull { period ->
+        period.startDate <= today && period.endDate >= today
+    }
+    val periodEvents = activeAcademicPeriod?.let { period ->
+        allEvents.filter { item ->
+            item.event.startDate <= period.endDate && item.event.endDate >= period.startDate
+        }
+    }.orEmpty()
+    val totalCount = periodEvents.size
+    val completedCount = periodEvents.count { it.event.isCompleted }
     val progressFraction = if (totalCount > 0) completedCount.toFloat() / totalCount.toFloat() else 0f
 
     Box(
@@ -161,7 +178,12 @@ fun EventsScreen(
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                ProgressSummary(Modifier.weight(1f), completedCount, totalCount)
+                                ProgressSummary(
+                                    modifier = Modifier.weight(1f),
+                                    completedCount = completedCount,
+                                    totalCount = totalCount,
+                                    periodName = activeAcademicPeriod?.name
+                                )
                                 ProgressBadge(Modifier, progressFraction)
                                 Icon(
                                     imageVector = Icons.Default.ChevronRight,
@@ -422,7 +444,8 @@ fun EventsScreen(
         // --- M3 FAB MENU FOR ACTIVITY STATUS FILTERING ---
         FloatingActionButtonMenu(
             modifier = Modifier
-                .align(Alignment.BottomEnd),
+                .align(Alignment.BottomEnd)
+                .padding(bottom = if (liftFilterAboveToolbar) 60.dp else 0.dp),
             expanded = fabMenuExpanded,
             button = {
                 ToggleFloatingActionButton(

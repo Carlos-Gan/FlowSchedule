@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -42,19 +43,39 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mocas.R
 import com.mocas.data.local.SubjectWithSlots
+import com.mocas.data.local.AcademicPeriodEntity
 import com.mocas.ui.components.EmptyStateCard
 import com.mocas.ui.components.parseColorFromHex
+import com.mocas.util.DateTimeUtils
 import kotlin.text.isNotBlank
 
 @SuppressLint("ConfigurationScreenWidthHeight")
 @Composable
 fun SubjectListView(
     subjectsWithSlots: List<SubjectWithSlots>,
+    academicPeriods: List<AcademicPeriodEntity>,
     onSubjectClick: (Long) -> Unit,
-    onAddNewSubject: () -> Unit
+    onAddNewSubject: () -> Unit,
+    onManagePeriods: () -> Unit
 ) {
     val isTablet = LocalConfiguration.current.screenWidthDp >= 840
-    if (subjectsWithSlots.isEmpty()) {
+    val today = DateTimeUtils.todayString()
+    val activePeriod = academicPeriods.firstOrNull { period ->
+        period.startDate <= today && period.endDate >= today
+    }
+    val upcomingPeriod = academicPeriods
+        .filter { it.startDate > today }
+        .minByOrNull { it.startDate }
+    val mostRecentEndedPeriod = academicPeriods
+        .filter { it.endDate < today }
+        .maxByOrNull { it.endDate }
+    val visibleSubjects = activePeriod?.let { period ->
+        subjectsWithSlots.filter { item ->
+            item.subject.semesterStart <= period.endDate && item.subject.semesterEnd >= period.startDate
+        }
+    }.orEmpty()
+
+    if (activePeriod == null) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -62,11 +83,33 @@ fun SubjectListView(
             contentAlignment = Alignment.Center
         ) {
             EmptyStateCard(
-                title = stringResource(R.string.no_hay_materias_registradas),
-                message = stringResource(R.string.mensaje_primera_materia),
-                icon = Icons.Default.School,
-                actionButtonText = stringResource(R.string.agregar_materia_boton),
-                onActionClick = onAddNewSubject
+                title = when {
+                    upcomingPeriod != null && mostRecentEndedPeriod != null -> stringResource(R.string.lista_periodo_finalizado, mostRecentEndedPeriod.name)
+                    upcomingPeriod != null -> stringResource(R.string.lista_esperando_periodo, upcomingPeriod.name)
+                    mostRecentEndedPeriod != null -> stringResource(R.string.lista_periodo_finalizado, mostRecentEndedPeriod.name)
+                    else -> stringResource(R.string.lista_sin_periodo_activo)
+                },
+                message = when {
+                    upcomingPeriod != null && mostRecentEndedPeriod != null -> stringResource(
+                        R.string.lista_periodo_finalizado_proximo,
+                        mostRecentEndedPeriod.name,
+                        DateTimeUtils.formatDate(mostRecentEndedPeriod.endDate),
+                        upcomingPeriod.name,
+                        DateTimeUtils.formatDate(upcomingPeriod.startDate)
+                    )
+                    upcomingPeriod != null -> stringResource(
+                        R.string.lista_periodo_inicia_fecha,
+                        DateTimeUtils.formatDate(upcomingPeriod.startDate)
+                    )
+                    mostRecentEndedPeriod != null -> stringResource(
+                        R.string.lista_periodo_termino_fecha,
+                        DateTimeUtils.formatDate(mostRecentEndedPeriod.endDate)
+                    )
+                    else -> stringResource(R.string.lista_configura_periodo)
+                },
+                icon = Icons.Default.CalendarMonth,
+                actionButtonText = stringResource(R.string.lista_ver_periodos),
+                onActionClick = onManagePeriods
             )
         }
         return
@@ -78,7 +121,39 @@ fun SubjectListView(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        items(subjectsWithSlots, key = { it.subject.id }) { subWithSlots ->
+        item(key = "active_period_banner") {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.primaryContainer
+            ) {
+                Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+                    Text(
+                        stringResource(R.string.lista_periodo_actual),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                    Text(
+                        activePeriod.name,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
+            }
+        }
+        if (visibleSubjects.isEmpty()) {
+            item(key = "empty_active_period") {
+                EmptyStateCard(
+                    title = stringResource(R.string.lista_periodo_sin_materias),
+                    message = stringResource(R.string.mensaje_primera_materia),
+                    icon = Icons.Default.School,
+                    actionButtonText = stringResource(R.string.agregar_materia_boton),
+                    onActionClick = onAddNewSubject
+                )
+            }
+        }
+        items(visibleSubjects, key = { it.subject.id }) { subWithSlots ->
             val sub = subWithSlots.subject
             val color = parseColorFromHex(sub.colorHex)
 

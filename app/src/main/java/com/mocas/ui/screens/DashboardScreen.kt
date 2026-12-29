@@ -67,6 +67,7 @@ import com.mocas.ui.components.dashboard.NextClassCard
 import com.mocas.ui.components.dashboard.TaskItemRow
 import com.mocas.ui.components.dashboard.TasksDueTodaySection
 import com.mocas.ui.model.BottomNavTab
+import com.mocas.ui.model.BottomNavigationStyle
 import com.mocas.ui.model.DailyClassStats
 import com.mocas.ui.model.NextClassInfo
 import com.mocas.ui.viewmodel.ScheduleViewModel
@@ -149,6 +150,8 @@ fun DashboardScreen(
         average = average,
         remainingDays = remainingDays,
         academicPeriodName = activePeriod?.name,
+        liftActionsAboveToolbar = windowSizeClass.widthSizeClass == WindowWidthSizeClass.Compact &&
+            settings.bottomNavigationStyle == BottomNavigationStyle.TOOLBAR,
         windowSizeClass = windowSizeClass,
         onNextClassClick = { nextClass?.subject?.id?.let(viewModel::openSubjectDetail) },
         onViewAllEvents = { viewModel.setTab(BottomNavTab.EVENTOS) },

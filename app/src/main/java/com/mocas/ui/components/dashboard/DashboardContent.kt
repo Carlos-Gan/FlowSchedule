@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
@@ -67,6 +68,7 @@ fun DashboardContent(
     average: String? = null,
     remainingDays: Int? = null,
     academicPeriodName: String? = null,
+    liftActionsAboveToolbar: Boolean = false,
     onOpenAcademicProgress: () -> Unit = {},
     onOpenAcademicPeriods: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -235,7 +237,9 @@ fun DashboardContent(
         }
 
         FloatingActionButtonMenu(
-            modifier = Modifier.align(Alignment.BottomEnd),
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(bottom = if (liftActionsAboveToolbar) 60.dp else 0.dp),
             expanded = fabMenuExpanded,
             button = {
                 ToggleFloatingActionButton(
