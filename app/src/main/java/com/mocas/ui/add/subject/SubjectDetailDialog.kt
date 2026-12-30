@@ -1,7 +1,6 @@
 package com.mocas.ui.add.subject
 
 import android.content.ContextWrapper
-import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.core.view.WindowCompat
 import androidx.compose.foundation.background
@@ -113,12 +112,6 @@ fun SubjectDetailScreen(
         window?.let { WindowCompat.getInsetsController(it, view) }
     }
     val previousLightStatusBars = remember(insetsController) { insetsController?.isAppearanceLightStatusBars }
-    val previousStatusContrast = remember(window) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) window?.isStatusBarContrastEnforced else null
-    }
-    val previousNavigationContrast = remember(window) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) window?.isNavigationBarContrastEnforced else null
-    }
     val subject = subjectWithSlots.subject
     val slots = subjectWithSlots.slots
     val subjectColor = parseColorFromHex(subject.colorHex)
@@ -126,18 +119,10 @@ fun SubjectDetailScreen(
 
     SideEffect {
         insetsController?.isAppearanceLightStatusBars = subjectColor.luminance() > 0.5f
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            window?.isStatusBarContrastEnforced = false
-            window?.isNavigationBarContrastEnforced = false
-        }
     }
     DisposableEffect(window, insetsController) {
         onDispose {
             previousLightStatusBars?.let { insetsController?.isAppearanceLightStatusBars = it }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                previousStatusContrast?.let { window?.isStatusBarContrastEnforced = it }
-                previousNavigationContrast?.let { window?.isNavigationBarContrastEnforced = it }
-            }
         }
     }
 
