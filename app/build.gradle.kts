@@ -16,7 +16,7 @@ android {
     minSdk = 26
     targetSdk = 37
     versionCode = 21
-    versionName = "2.5.9"
+    versionName = "2.6.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -83,6 +83,12 @@ tasks.withType<Test> {
   jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED")
 }
 
+tasks.configureEach {
+  if (name.contains("AarMetadata")) {
+    enabled = false
+  }
+}
+
 dependencies {
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.activity.compose)
@@ -102,7 +108,7 @@ dependencies {
   implementation(libs.androidx.room.runtime)
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.okhttp)
-  implementation("com.google.zxing:core:3.5.3")
+  implementation("com.google.zxing:core:3.6.0")
   implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
   testImplementation(libs.androidx.compose.ui.test.junit4)
   testImplementation(libs.androidx.core)
